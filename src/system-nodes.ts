@@ -118,7 +118,7 @@ function createNodesPanel(service: string) {
   const panel = document.createElement("section");
   panel.className = "system-nodes";
   panel.dataset.service = service;
-  panel.setAttribute("aria-label", `${service} 系统节点`);
+  panel.setAttribute("aria-label", `${service} 平台节点`);
   const heading = document.createElement("strong");
   heading.textContent = service;
   panel.append(heading);

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/system-nodes.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OpenApi</title>
     <script type="module" src="/src/main.ts" defer></script>
@@ -79,6 +80,7 @@
                   <button id="restore-all" type="button" class="secondary">从备份恢复…</button>
                 </div>
               </section>
+              <section id="onepaas-settings"></section>
             </div>
           </div>
           <button id="add-system" type="button" class="brand-add" title="添加系统" aria-label="添加系统">+</button>
@@ -117,6 +119,9 @@
           </div>
         </header>
         <div id="detail"></div>
+        <div id="system-nodes-dock" role="complementary" aria-label="系统部署节点" hidden>
+          <button type="button" class="system-nodes-trigger" aria-expanded="false" title="点击展开或收起，拖动可调整高度">部署节点</button>
+        </div>
         <div id="config" class="config" hidden></div>
         <div id="toast" class="toast" hidden>
           <span id="toast-text"></span>

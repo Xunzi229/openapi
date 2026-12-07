@@ -3,6 +3,7 @@ mod import;
 mod model;
 mod run;
 mod store;
+mod system_nodes;
 mod yapi;
 
 use model::{Library, NewLog, System};
@@ -231,6 +232,8 @@ pub fn run() {
             run_command,
             stop_command,
             import_yapi,
+            system_nodes::system_node_envs,
+            system_nodes::system_node_ips,
             export_system_markdown,
             backup_library,
             restore_library,

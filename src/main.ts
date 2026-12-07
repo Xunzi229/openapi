@@ -53,6 +53,7 @@ import {
   type Query,
 } from "./curl";
 import { listFns, parseCall, runCall } from "./fns";
+import { syncSystemNodes, systemNodesSettings } from "./system-nodes";
 import type { ApiItem, CaseItem, Library, LinkItem, LogEntry, RunResult, SystemItem, VariableItem } from "./types";
 
 const DEFAULT_CURL_BG = "#17211d";
@@ -1975,6 +1976,8 @@ function renderLogPage(): HTMLElement {
 }
 
 function renderDetail() {
+  const system = logView || domainView ? undefined : selectedSystem();
+  syncSystemNodes(system?.name);
   parkActions();
   const scrollTop = detail.scrollTop;
   detail.replaceChildren();
@@ -1999,7 +2002,6 @@ function renderDetail() {
     return;
   }
   top?.classList.remove("domain-open");
-  const system = selectedSystem();
   top?.classList.toggle("system-open", Boolean(system));
   renderCrumb(system);
   renderConfig(system);
@@ -5841,6 +5843,7 @@ function initAppearance() {
 
   const settings = document.querySelector("#settings") as HTMLElement;
   const placeSettings = () => {
+    settings.querySelector("#onepaas-settings")!.replaceChildren(systemNodesSettings());
     const toggle = document.querySelector("#settings-toggle") as HTMLElement;
     document.body.append(settings);
     settings.hidden = false;
